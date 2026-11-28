@@ -359,7 +359,7 @@ class Cart {                                  // Context
 
 Name: `Md Obayet Khan`
 ID: `IT24003`
-Session: `@023-24`
+Session: `2023-24`
 Department of ICT, MBSTU
 
 **Supervised By**
