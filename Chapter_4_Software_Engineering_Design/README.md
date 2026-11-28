@@ -1,374 +1,95 @@
-<div align="center">
+# Software Engineering: Design — OBE Question Paper
 
-# 🧠 Software Design: Developing Questions
+An outcome-based (OBE) midterm / class test on **Software Design**.
 
-### OBE-Based · BNQF Aligned · Bloom's Taxonomy (Cognitive Domain)
-
-</div>
-
----
-
-## 📑 Table of Contents
-
-1. [🗺️ Question–Topic–CO Mapping](#️-questiontopicco-mapping)
-2. [📝 Question Paper](#-question-paper)
-3. Answers
-   - [Q1 Design Process](#q1-design-process-4-marks)
-   - [Q2 Coupling & Cohesion](#q2-coupling--cohesion-6-marks)
-   - [Q3 CK Metrics](#q3-ck-metrics-5-marks)
-   - [Q4 LCOM Family](#q4-lcom-family-5-marks)
-   - [Q5 Architectural Styles](#q5-architectural-styles-5-marks)
-   - [Q6 GoF Patterns](#q6-gof-patterns-5-marks)
-   - [Q7 Strategy Pattern](#q7-strategy-pattern-5-marks)
-   - [Q8 MVC & Controllers](#q8-mvc--controllers-5-marks)
-4. [⏱️ Time Plan](#️-time-plan)
-5. [👤 Author](#-author)
-
----
-
-## 🗺️ Question–Topic–CO Mapping
-
-| Q | Topic | Marks | CO | Bloom |
-|:-:|---|:-:|:-:|:-:|
-| 1 | Design process | 4 | CO1 | C1 |
-| 2 | Coupling & Cohesion | 6 | CO1 | C2 |
-| 3 | CK metrics | 5 | CO2 | C1 |
-| 4 | LCOM family | 5 | CO2 | C1 |
-| 5 | Architectural styles | 5 | CO3 | C2 |
-| 6 | GoF patterns & classification | 5 | CO4 | C1 |
-| 7 | Strategy pattern | 5 | CO4 | C2 |
-| 8 | MVC & Controllers | 5 | CO5 | C2 |
-| | **Total** | **40** | 5 COs | C1: 19, C2: 21 |
-
----
-
-## 📝 Question Paper
-
-> **Full Marks: 40 · Time: 1 Hour · Answer all questions**
-
-**Q1.** Define software design. Name the two basic steps of the design process and state the outcome of the process, with the reason for recording decision rationale. **[4, CO1, C1]**
-
-**Q2.** Explain coupling and cohesion. Why is a good design called "low coupling, high cohesion"? Give a short example of a good and a bad split of a component. **[6, CO1, C2]**
-
-**Q3.** Define the CK metrics CBO, WMC, RFC, DIT and NOC with their formulas. **[5, CO2, C1]**
-
-**Q4.** Define LCOM (using the sets P and Q), LCOM2 and LCOM3 with their formulas. State which values are best and worst. **[5, CO2, C1]**
-
-**Q5.** Define software architecture. Explain any three architectural styles (layered, event-based, MVC, blackboard, pipes and filters) with one example each. **[5, CO3, C2]**
-
-**Q6.** What is a design pattern? Name the three GoF categories and list at least three patterns under each. **[5, CO4, C1]**
-
-**Q7.** Explain the Strategy pattern: its intent, structure (Strategy, ConcreteStrategy, Context), benefits and liabilities. **[5, CO4, C2]**
-
-**Q8.** Explain the roles of Model, View and Controller in MVC. Differentiate Page Controller from Front Controller and say when each works best. **[5, CO5, C2]**
-
----
-
-### Q1. Design Process (4 marks)
-
-**🔹 Definition**
-Software design is the process of defining the **architecture, components, interfaces and other characteristics** of a system so that it satisfies the requirements. It turns the *what* (requirements) into the *how* (a solution that can be built).
-
-**🔹 Two basic steps of the design process**
-
-| Step | Also called | What happens |
-|---|---|---|
-| 1️⃣ **Architectural design** | High-level design | Decide the overall structure: major components and how they relate and communicate |
-| 2️⃣ **Detailed design** | Low-level design | Decide the internals of each component: classes, data structures, algorithms, interfaces |
-
-**🔹 Outcome**
-The outcome is a set of **design models and documents**, usually a **Software Design Description (SDD)**. This is the input for coding and testing.
-
-**🔹 Why record decision rationale?**
-- 🧭 Future maintainers can see **why** a choice was made, not only what was chosen.
-- 🔁 It avoids re-arguing old decisions.
-- ⚖️ It records the **trade-offs** and alternatives that were rejected.
-- 🛠️ It makes later change safer, because the effect of a change on earlier decisions is visible.
-
----
-
-### Q2. Coupling & Cohesion (6 marks)
-
-**🔗 Coupling** is the degree of **dependence between modules**. If one module changes, how much do other modules have to change?
-
-**🧲 Cohesion** is the degree to which the **elements inside one module belong together** and work toward a single purpose.
-
-| | Coupling | Cohesion |
-|---|---|---|
-| Looks at | Between modules | Inside a module |
-| Goal | **Low** (loose) | **High** (strong) |
-| Bad example | Module reads another module's internal data | A `Utils` class with unrelated methods |
-| Good example | Modules talk through small interfaces | A class that only handles invoice calculation |
-
-**🔹 Why "low coupling, high cohesion"?**
-- With **low coupling**, a change stays local, so modules can be understood, tested, reused and replaced on their own.
-- With **high cohesion**, each module has one clear job, so it is easy to understand, name and maintain.
-- Together they give a design that is **easier to change, test and reuse**, with fewer ripple effects.
-
-**🔹 Example: a student management system**
-
-```
-❌ BAD split                         ✅ GOOD split
-┌───────────────────────┐            ┌────────────┐  ┌────────────┐  ┌────────────┐
-│ StudentManager        │            │ StudentRepo│  │ FeeService │  │ ReportView │
-│  - saves to database  │            │ (data)     │  │ (fees)     │  │ (output)   │
-│  - calculates fees    │            └─────┬──────┘  └─────┬──────┘  └─────┬──────┘
-│  - prints reports     │                  └─── small interfaces ──────────┘
-│  - sends emails       │            Each does one job; changing the report format
-└───────────────────────┘            does not touch the database or fee code.
- Low cohesion, and every change
- touches this one class.
-```
-
----
-
-### Q3. CK Metrics (5 marks)
-
-The **Chidamber and Kemerer (CK) suite** measures object-oriented design.
-
-| Metric | Full name | Definition | Formula |
-|:-:|---|---|---|
-| **CBO** | Coupling Between Objects | Number of other classes to which a class is coupled (it uses their methods or variables, or they use its) | `CBO(C) = \|{ classes coupled with C }\|` |
-| **WMC** | Weighted Methods per Class | Sum of the complexities of all methods in the class | `WMC = Σ cᵢ` for i = 1..n (if every cᵢ = 1, WMC is the number of methods) |
-| **RFC** | Response For a Class | Size of the set of methods that can run in response to a message to an object of the class | `RFC = \|RS\|`, where `RS = {M} ∪ (∪ Rᵢ)`; M = methods of the class, Rᵢ = methods called by method i |
-| **DIT** | Depth of Inheritance Tree | Length of the longest path from the class up to the root of the inheritance tree | `DIT = max path length to root` (root = 0) |
-| **NOC** | Number of Children | Number of **immediate** subclasses of a class | `NOC = \|{ direct subclasses }\|` |
-
-**🔹 Reading the values**
-- 📈 High **CBO**, **RFC** or **WMC** means more complexity and a harder-to-test class.
-- 🌳 High **DIT** means more inherited behavior, which is harder to predict.
-- 👶 High **NOC** means wide reuse, but a change to the parent affects many classes.
-
----
-
-### Q4. LCOM Family (5 marks)
-
-**LCOM** (Lack of Cohesion of Methods) measures how **un-related** the methods of a class are. It looks at which **instance variables** each method uses.
-
-**🔹 LCOM (original CK definition)**
-Let `Iⱼ` be the set of instance variables used by method `Mⱼ`. Define two sets of method pairs:
-
-- `P = { (Iᵢ, Iⱼ) | Iᵢ ∩ Iⱼ = ∅ }` — pairs that share **no** variable
-- `Q = { (Iᵢ, Iⱼ) | Iᵢ ∩ Iⱼ ≠ ∅ }` — pairs that share **at least one** variable
-
-```
-LCOM = |P| − |Q|     if |P| > |Q|
-LCOM = 0             otherwise
-```
-
-**🔹 LCOM2**
-Let `m` = number of methods, `a` = number of attributes, and `μ(Aⱼ)` = number of methods that access attribute `Aⱼ`.
-
-```
-LCOM2 = 1 − ( Σ μ(Aⱼ) ) / ( m × a )
-```
-
-**🔹 LCOM3 (Henderson-Sellers)**
-
-```
-LCOM3 = ( m − (1/a) × Σ μ(Aⱼ) ) / ( m − 1 )
-```
-
-**🔹 Best and worst values**
-
-| Metric | ✅ Best (high cohesion) | ❌ Worst (low cohesion) |
-|---|---|---|
-| **LCOM** | **0** (|P| ≤ |Q|) | A large value; many method pairs share no variable |
-| **LCOM2** | **0** (every method uses every attribute) | Close to **1** |
-| **LCOM3** | **0** (every method uses every attribute) | **1** means each attribute is used by only one method; values **above 1** (up to 2) mean some attributes are not used at all |
-
-**💡 Meaning:** a high LCOM suggests the class does several unrelated jobs and should be **split** into smaller classes.
-
----
-
-### Q5. Architectural Styles (5 marks)
-
-**🏛️ Software architecture** is the **fundamental structure of a system**: its major components, the relationships among them, and the principles that guide their design and evolution. It is the highest-level design and shapes quality attributes such as performance, security and maintainability.
-
-**Three styles explained**
-
-**1️⃣ Layered style**
-The system is split into **layers**; each layer uses only the layer directly below it.
-
-```
-┌───────────────────┐
-│ Presentation      │  ← UI
-├───────────────────┤
-│ Business logic    │  ← rules
-├───────────────────┤
-│ Data access       │  ← database
-└───────────────────┘
-```
-
-- ✅ Good for: separation of concerns, replacing one layer without touching the others.
-- 📌 **Example:** the OSI network model, or a typical three-tier web application.
-
-**2️⃣ MVC (Model-View-Controller)**
-Separates **data (Model)**, **display (View)** and **input handling (Controller)**.
-
-- ✅ Good for: several views of the same data, parallel UI and logic work.
-- 📌 **Example:** web frameworks such as Spring MVC, Django (MTV) or Laravel.
-
-**3️⃣ Pipes and Filters**
-Data flows through a chain of **filters**; each filter transforms its input and passes it on through a **pipe**.
-
-```
- input ─▶ [Filter A] ─▶ [Filter B] ─▶ [Filter C] ─▶ output
-```
-
-- ✅ Good for: data processing, reusable and re-orderable steps.
-- 📌 **Example:** Unix commands such as `cat log.txt | grep ERROR | sort`, or a compiler (lexer → parser → code generator).
-
-*(Other styles, for reference: **Event-based** — components communicate by announcing and reacting to events, e.g. a GUI event system; **Blackboard** — independent specialists read and write a shared data store to solve a problem together, e.g. speech recognition.)*
-
----
-
-### Q6. GoF Patterns (5 marks)
-
-**🧩 Design pattern:** a **general, reusable solution** to a commonly occurring problem in software design within a given context. It is a template for solving the problem, not finished code.
-
-The **Gang of Four (GoF)** catalog has **23 patterns** in **three categories**:
-
-| Category | Concern | Patterns |
-|---|---|---|
-| 🏭 **Creational** | How objects are **created** | Singleton, Factory Method, Abstract Factory, Builder, Prototype |
-| 🧱 **Structural** | How classes and objects are **composed** | Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy |
-| 🎭 **Behavioral** | How objects **interact and share responsibility** | Strategy, Observer, Command, Iterator, State, Template Method, Visitor, Mediator, Memento, Chain of Responsibility, Interpreter |
-
-**💡 Quick memory aid**
-- Creational = *making* objects
-- Structural = *assembling* objects
-- Behavioral = *objects talking* to each other
-
----
-
-### Q7. Strategy Pattern (5 marks)
-
-**🎯 Intent**
-Define a **family of algorithms**, encapsulate each one, and make them **interchangeable**. Strategy lets the algorithm vary **independently** of the clients that use it.
-
-**🧱 Structure**
-
-```
- ┌──────────────────┐   has-a    ┌───────────────────────┐
- │     Context      │──────────▶ │  «interface» Strategy │
- │------------------│            │-----------------------│
- │ - strategy       │            │ + execute(data)       │
- │ + setStrategy()  │            └───────────▲───────────┘
- │ + doWork()       │                        │ implements
- └──────────────────┘             ┌──────────┴───────────┐
-                         ┌────────┴─────────┐  ┌─────────┴────────┐
-                         │ ConcreteStrategyA│  │ ConcreteStrategyB│
-                         │ + execute(data)  │  │ + execute(data)  │
-                         └──────────────────┘  └──────────────────┘
-```
-
-| Participant | Role |
+| Item | Detail |
 |---|---|
-| **Strategy** | Common interface for all algorithms |
-| **ConcreteStrategy** | Implements one specific algorithm |
-| **Context** | Holds a reference to a Strategy and calls it; configured with a ConcreteStrategy |
-
-**💻 Short example**
-
-```java
-interface PaymentStrategy { void pay(int amount); }
-
-class CardPayment implements PaymentStrategy {
-    public void pay(int amount) { System.out.println("Card: " + amount); }
-}
-class MobilePayment implements PaymentStrategy {
-    public void pay(int amount) { System.out.println("Mobile: " + amount); }
-}
-
-class Cart {                                  // Context
-    private PaymentStrategy strategy;
-    void setStrategy(PaymentStrategy s) { strategy = s; }
-    void checkout(int amount) { strategy.pay(amount); }
-}
-```
-
-**✅ Benefits**
-- Families of related algorithms can be reused.
-- An alternative to **subclassing** the context.
-- Removes long `if/else` or `switch` chains.
-- The algorithm can be **switched at run time**.
-- Follows the **Open/Closed Principle**: add new strategies without changing the context.
-
-**⚠️ Liabilities**
-- Clients must **know the differences** between strategies to choose one.
-- **Communication overhead** between Strategy and Context (data may be passed that some strategies do not need).
-- **More objects** in the system.
+| Course | Software Engineering |
+| Source | Lecture slides `4-SoftEng-Design.pdf` |
+| Full marks | 40 |
+| Time | 1 hour |
+| Total questions | 15 |
 
 ---
 
-### Q8. MVC & Controllers (5 marks)
+## 1. Course Outcomes (CO)
 
-**🧭 Roles in MVC**
+> The slides do not list official COs. These five are derived from the lecture topics. Replace them with your official CO statements if they differ.
 
-| Part | Role |
+| CO | Statement |
 |---|---|
-| 🗃️ **Model** | Holds the **data and business rules**; notifies the view when its state changes |
-| 🖥️ **View** | **Displays** the model's data to the user; contains no business logic |
-| 🎮 **Controller** | Receives **user input**, updates the model and chooses the view |
+| CO1 | Explain fundamental software design concepts (modularity, abstraction, encapsulation, coupling, cohesion) |
+| CO2 | Describe software architecture and architectural styles |
+| CO3 | Explain the intent, structure, benefits and liabilities of GoF design patterns |
+| CO4 | Describe enterprise application architecture patterns (domain, data source and presentation logic) |
+| CO5 | Explain design quality metrics and user interface design principles |
 
-```
-        user input
-  User ─────────────▶ Controller
-   ▲                     │ updates
-   │ sees                ▼
-  View ◀──────────────  Model
-        reads state
-```
+---
 
-**⚖️ Page Controller vs Front Controller**
+## 2. Paper Structure
 
-| Point | 📄 Page Controller | 🚪 Front Controller |
+| Type | Questions | Marks |
 |---|---|---|
-| **Idea** | **One controller per page or action** | **One single handler** for **all** requests |
-| **Flow** | Request goes straight to the controller for that page | Request goes to the front controller, which **dispatches** to a command/handler |
-| **Common logic** (security, logging, i18n) | Often **repeated** in each controller | **Centralized** in one place |
-| **Complexity** | Simple, easy to build | More setup and more moving parts |
-| **Example** | Classic JSP/ASP.NET page scripts | Spring `DispatcherServlet`, Struts action servlet |
-
-**🏆 When each works best**
-- 📄 **Page Controller:** small or simple sites where each page has its own straightforward logic.
-- 🚪 **Front Controller:** larger or more complex applications that need **shared behavior** for every request (authentication, logging, routing) and a **single entry point**.
+| Short answer (1–2 marks each) | Q1–Q7 | 10 |
+| Short answer (3 marks each) | Q8–Q12 | 15 |
+| Descriptive (5 marks each) | Q13–Q15 | 15 |
+| **Total** | **15 questions** | **40** |
 
 ---
 
-## ⏱️ Time Plan
+# QUESTION PAPER
 
-| Q | Marks | Suggested time |
-|:-:|:-:|:-:|
-| 1 | 4 | 5 min |
-| 2 | 6 | 9 min |
-| 3 | 5 | 7 min |
-| 4 | 5 | 8 min |
-| 5 | 5 | 8 min |
-| 6 | 5 | 6 min |
-| 7 | 5 | 8 min |
-| 8 | 5 | 8 min |
-| | **40** | **≈ 60 min** |
+**Time:** 1 hour | **Full Marks:** 40 | Answer all questions.
+
+| Q | Question | Marks | CO |
+|---|---|---|---|
+| 1 | Name the design step that describes how software is organized into components. | 1 | CO1 |
+| 2 | Define **coupling** in software design. | 1 | CO1 |
+| 3 | Which type of cohesion is considered the strongest (best)? | 1 | CO1 |
+| 4 | The command `ls -l \| grep "Aug" \| sort` follows a well-known architectural style. (a) Name the style. (b) State its main idea in one sentence. | 2 | CO2 |
+| 5 | In the Model–View–Controller (MVC) style, what is the role of the **controller**? | 1 | CO2 |
+| 6 | (a) What does the **CBO** (Coupling Between Object classes) metric measure? (b) A class `Controller` has attributes `boolean alarm`, `Bell b` and `Light l`, and uses no other classes. State CBO(Controller). | 2 | CO5 |
+| 7 | (a) Name the UI modality in which the user selects a command from a list of commands. (b) Name any **two** other UI modalities. | 2 | CO5 |
+| 8 | Distinguish between **architectural design** and **detailed design**. Why is recording the rationale of design decisions important? | 3 | CO1 |
+| 9 | Explain any **three** UI design principles (e.g., learnability, consistency, minimal surprise, recoverability) with a brief reason for each. | 3 | CO5 |
+| 10 | Explain the intent of the **Strategy** pattern. State **two** benefits and **one** liability. | 3 | CO3 |
+| 11 | Explain the difference between **Page Controller** and **Front Controller**. When is each suitable? | 3 | CO4 |
+| 12 | Explain what **WMC** and **LCOM** measure. Name two ways to measure method complexity for WMC. | 3 | CO5 |
+| 13 | Define **software architecture**. Describe the **layered**, **event-based** and **MVC** architectural styles, stating the main idea of each. | 5 | CO2 |
+| 14 | Describe the **Façade** pattern: (a) its intent (1), (b) its participants/structure (2), (c) its benefits and liabilities (2). | 5 | CO3 |
+| 15 | Explain how **Domain Model**, **Service Layer** and **Data Mapper** fit into a layered enterprise application architecture. State the responsibility of each. | 5 | CO4 |
 
 ---
 
-## 👤 Author
+## 3. CO Coverage
 
-<div align="center">
+| CO | Questions | Marks |
+|---|---|---|
+| CO1 | Q1, Q2, Q3, Q8 | 6 |
+| CO2 | Q4, Q5, Q13 | 8 |
+| CO3 | Q10, Q14 | 8 |
+| CO4 | Q11, Q15 | 8 |
+| CO5 | Q6, Q7, Q9, Q12 | 10 |
+| **Total** | | **40** |
 
-**Submitted By**
+---
 
-Name: `YOUR NAME`
-ID: `YOUR ID`
-Session: `YOUR SESSION`
-Department of ICT, MBSTU
+## 4. Answer Key and Marking Guide
 
-**Supervised By**
-
-Dr. Ziaur Rahman
-Professor, Department of ICT, MBSTU
-
-⭐ *If this helped you, give the repo a star!* ⭐
-
-</div>
+| Q | Expected answer / points | Marks |
+|---|---|---|
+| 1 | Architectural design (also called high-level or top-level design). | 1 |
+| 2 | A measure of the interdependence among components in a program. | 1 |
+| 3 | Functional cohesion. | 1 |
+| 4 | (a) Pipes and filters (1). (b) Filters perform computations and are connected by pipes; the output stream of one filter is the input of the next (1). | 2 |
+| 5 | Takes user input, manipulates the model and causes the view to update appropriately. | 1 |
+| 6 | (a) The number of classes used by a class; inheritance is typically not counted (1). (b) CBO(Controller) = 2 (Bell and Light) (1). | 2 |
+| 7 | (a) Menu selection (1). (b) Any two of: question-answer, direct manipulation, form fill-in, command language, natural language (1). | 2 |
+| 8 | Architectural design = how software is organized into components; detailed design = desired behavior of those components (1.5). Recorded rationale enhances long-term maintainability (1.5). | 3 |
+| 9 | Any three principles, each named (0.5) and explained with a reason (0.5). | 3 |
+| 10 | Intent: define a family of algorithms, encapsulate each and make them interchangeable (1). Benefits, any 2: isolates Context from algorithm details, new strategies without changing Context, avoids complex conditionals, swap at runtime (1). Liabilities, any 1: common interface hard to specify, more objects (1). | 3 |
+| 11 | Page Controller: one controller per page/action, suits simple navigation logic (1.5). Front Controller: handles all requests through a web handler plus a command hierarchy, suits complex navigation logic (1.5). | 3 |
+| 12 | WMC = sum of method complexities in a class (1). Measured by LOC or McCabe (conditions + 1) (1). LCOM = lack of cohesion of methods, based on method pairs that share or do not share attributes (1). | 3 |
+| 13 | Definition: set of structures (elements, relations, properties) needed to reason about the system (1). Layered: components organized in layers, each depends only on the next layer (1). Event-based: producers and consumers communicate through event distribution (1). MVC: model holds domain information, view displays it, controller takes input and updates model and view (1). Clarity (1). | 5 |
+| 14 | Intent: unified, higher-level interface to a set of subsystem interfaces (1). Structure: Façade delegates to subsystem classes; subsystem classes do the work and do not know the Façade (2). Benefits: shields clients, easier to use, subsystem still accessible. Liability: can become a God class (2). | 5 |
+| 15 | Domain Model: object model with behavior and data for complex business logic (1.5). Service Layer: defines the application boundary and available operations, avoiding duplicated interaction logic across interfaces (1.5). Data Mapper: moves data between objects and the database while keeping them independent (1.5). Placement in the layers (0.5). | 5 |
