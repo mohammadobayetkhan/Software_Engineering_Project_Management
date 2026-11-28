@@ -2,16 +2,6 @@
 
 # 🧠 Software Design: Developing Questions
 
-### OBE-Based · BNQF Aligned · Bloom's Taxonomy (Cognitive Domain)
-
-![Marks](https://img.shields.io/badge/Full%20Marks-40-blue)
-![Time](https://img.shields.io/badge/Time-1%20Hour-green)
-![Questions](https://img.shields.io/badge/Questions-8-orange)
-![CO](https://img.shields.io/badge/COs-5-purple)
-![Bloom](https://img.shields.io/badge/Bloom-C1%20%7C%20C2-red)
-
-*One topic. One question. One clear outcome.* ✨
-
 </div>
 
 ---
@@ -367,9 +357,9 @@ class Cart {                                  // Context
 
 **Submitted By**
 
-Name: `YOUR NAME`
-ID: `YOUR ID`
-Session: `YOUR SESSION`
+Name: `Md Obayet Khan`
+ID: `IT24003`
+Session: `@023-24`
 Department of ICT, MBSTU
 
 **Supervised By**
@@ -377,6 +367,5 @@ Department of ICT, MBSTU
 Dr. Ziaur Rahman
 Professor, Department of ICT, MBSTU
 
-⭐ *If this helped you, give the repo a star!* ⭐
 
 </div>
