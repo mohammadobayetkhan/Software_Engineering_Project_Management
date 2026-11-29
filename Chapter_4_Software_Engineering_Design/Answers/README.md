@@ -351,13 +351,11 @@ class Cart {                                  // Context
 
 ---
 
+## UML Diagram Tutorial : https://mohammadobayetkhan.github.io/ict3107/#class
+
 ## 👤 Author
 
 <div align="center">
-
-
-
-## UML Diagram Tutorial : https://mohammadobayetkhan.github.io/ict3107/#class
 
 **Submitted By**
 
