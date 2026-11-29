@@ -351,8 +351,6 @@ class Cart {                                  // Context
 
 ---
 
-## UML Diagram Tutorial : https://mohammadobayetkhan.github.io/ict3107/#class
-
 ## 👤 Author
 
 <div align="center">
@@ -369,5 +367,8 @@ Department of ICT, MBSTU
 Dr. Ziaur Rahman
 Professor, Department of ICT, MBSTU
 
-
 </div>
+
+
+
+##      UML Diagram Tutorial : https://mohammadobayetkhan.github.io/ict3107/#class
