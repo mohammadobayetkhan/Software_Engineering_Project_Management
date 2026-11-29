@@ -20,8 +20,6 @@
    - [Q7 Strategy Pattern](#q7-strategy-pattern-5-marks)
    - [Q8 MVC & Controllers](#q8-mvc--controllers-5-marks)
 4. [⏱️ Time Plan](#️-time-plan)
-5. [👤 Author](#-author)
-
 ---
 
 ## 🗺️ Question–Topic–CO Mapping
@@ -351,7 +349,11 @@ class Cart {                                  // Context
 
 ---
 
-## 👤 Author
+<div align="center">
+
+## UML Diagram Tutorial : https://mohammadobayetkhan.github.io/ict3107/#class
+
+</div>
 
 <div align="center">
 
@@ -369,6 +371,3 @@ Professor, Department of ICT, MBSTU
 
 </div>
 
-
-
-##      UML Diagram Tutorial : https://mohammadobayetkhan.github.io/ict3107/#class
