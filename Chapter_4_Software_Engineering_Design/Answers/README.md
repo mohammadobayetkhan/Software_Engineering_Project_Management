@@ -59,7 +59,7 @@
 **Q8.** Explain the roles of Model, View and Controller in MVC. Differentiate Page Controller from Front Controller and say when each works best. **[5, CO5, C2]**
 
 ---
-
+## Question Answers: 
 ### Q1. Design Process (4 marks)
 
 **Definition**
