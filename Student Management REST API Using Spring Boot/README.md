@@ -2,16 +2,6 @@
 
 # 🎓 Student Management REST API
 
-### A simple CRUD web service built with **Spring Boot**
-
-![Java](https://img.shields.io/badge/Java-17%2B-orange?logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-brightgreen?logo=springboot&logoColor=white)
-![Maven](https://img.shields.io/badge/Build-Maven-blue?logo=apachemaven&logoColor=white)
-![REST](https://img.shields.io/badge/API-REST-purple)
-![Postman](https://img.shields.io/badge/Tested%20with-Postman-ff6c37?logo=postman&logoColor=white)
-
-*Add, view, update and delete students through REST endpoints.* ✨
-
 </div>
 
 ---
@@ -29,6 +19,7 @@
 9. [📸 Postman Screenshots](#-postman-screenshots)
 10. [⭐ Bonus Features](#-bonus-features)
 11. [🏗️ Design Notes](#️-design-notes)
+12. [🛠️ Everything Used to Build This](#️-everything-used-to-build-this)
 
 ---
 
@@ -306,6 +297,119 @@ Take one screenshot for each operation, save it in `docs/screenshots/` with the 
 
 ---
 
+## 🛠️ Everything Used to Build This
+
+A complete list of the tools, libraries, annotations, classes and concepts used in this project.
+
+### 🧰 1. Tools and Software
+
+| Tool | Used for |
+|---|---|
+| ☕ **JDK 17+** | Compiling and running the Java code |
+| 📦 **Apache Maven** | Building the project and downloading dependencies |
+| 💻 **IntelliJ IDEA** | Writing code and running the application |
+| 📮 **Postman** | Sending HTTP requests and testing all five endpoints |
+| 🐙 **Git and GitHub** | Version control and submitting the project |
+
+### 📦 2. Maven Dependencies (`pom.xml`)
+
+| Dependency | What it gives the project |
+|---|---|
+| `spring-boot-starter-parent` (3.5.0) | Manages compatible versions of all Spring libraries |
+| `spring-boot-starter-web` | Spring MVC, REST support, embedded Tomcat server, Jackson for JSON |
+| `spring-boot-starter-validation` | Bean Validation (Hibernate Validator, `jakarta.validation`) |
+| `spring-boot-maven-plugin` | Runs the app with `mvn spring-boot:run` and builds an executable jar |
+
+### 🏷️ 3. Spring Annotations
+
+| Annotation | Where | Purpose |
+|---|---|---|
+| `@SpringBootApplication` | Main class | Turns on auto-configuration and component scanning |
+| `@RestController` | Controller | Marks a class that handles web requests and returns JSON |
+| `@RequestMapping("/api/students")` | Controller | Sets the base URL for all endpoints |
+| `@PostMapping` | Controller method | Handles HTTP POST (add student) |
+| `@GetMapping` | Controller method | Handles HTTP GET (view students) |
+| `@PutMapping` | Controller method | Handles HTTP PUT (update student) |
+| `@DeleteMapping` | Controller method | Handles HTTP DELETE (delete student) |
+| `@PathVariable` | Method parameter | Reads `{id}` from the URL |
+| `@RequestBody` | Method parameter | Converts the JSON request body into a `Student` object |
+| `@Valid` | Method parameter | Runs the validation rules on the request body |
+| `@Service` | Service class | Marks the business-logic class as a Spring bean |
+| `@RestControllerAdvice` | Exception handler class | Handles exceptions for all controllers in one place |
+| `@ExceptionHandler` | Handler method | Chooses which exception a method handles |
+
+### ✅ 4. Validation Annotations (`Student` model)
+
+| Annotation | Rule applied |
+|---|---|
+| `@NotNull` | `id` must be present |
+| `@Positive` | `id` must be greater than zero |
+| `@NotBlank` | `name`, `email`, `department`, `semester` must not be empty |
+| `@Email` | `email` must look like a valid email address |
+
+### 🧱 5. Main Classes and Types Used
+
+| Class / Type | Where it is used |
+|---|---|
+| `ResponseEntity` | Controller returns, to set status code and body |
+| `HttpStatus` | `CREATED`, `NOT_FOUND`, `CONFLICT`, `BAD_REQUEST` |
+| `LinkedHashMap` | Stores students in the service, keeping insertion order |
+| `ArrayList` | Returns the list of all students |
+| `RuntimeException` | Base for the custom exceptions |
+| `MethodArgumentNotValidException` | Thrown when `@Valid` fails, handled to return 400 |
+| `HttpMessageNotReadableException` | Thrown for malformed JSON, handled to return 400 |
+| `MethodArgumentTypeMismatchException` | Thrown when the URL `id` is not a number, handled to return 400 |
+| `LocalDateTime` | Timestamp in error responses |
+
+### 📄 6. Files Created and Their Purpose
+
+| File | Purpose |
+|---|---|
+| `pom.xml` | Maven configuration and dependencies |
+| `application.properties` | Application name and server port |
+| `StudentManagementApplication.java` | Entry point that starts Spring Boot |
+| `Student.java` | Data model with validation rules |
+| `StudentController.java` | The five REST endpoints |
+| `StudentService.java` | CRUD logic on the in-memory HashMap |
+| `StudentNotFoundException.java` | Thrown when an ID does not exist (404) |
+| `DuplicateStudentException.java` | Thrown when an ID already exists (409) |
+| `GlobalExceptionHandler.java` | Converts exceptions into JSON error responses |
+| `StudentManagementAPI.postman_collection.json` | Ready-to-import Postman requests |
+| `Assignment_Report.docx` | The 2–3 page report |
+| `README.md` | This documentation |
+| `.gitignore` | Keeps build output and IDE files out of Git |
+
+### 💡 7. Concepts Applied
+
+| Concept | How it appears in the project |
+|---|---|
+| **REST architecture** | Resources (`/api/students`) are accessed with standard HTTP methods |
+| **CRUD operations** | Create (POST), Read (GET), Update (PUT), Delete (DELETE) |
+| **HTTP status codes** | 200, 201, 400, 404, 409 |
+| **JSON serialization** | Jackson converts `Student` objects to and from JSON automatically |
+| **Dependency Injection** | `StudentService` is injected into `StudentController` through the constructor |
+| **Layered architecture** | Controller, Service and Model layers with separate responsibilities |
+| **Centralized exception handling** | One `@RestControllerAdvice` class handles all errors |
+| **Input validation** | Bean Validation annotations on the model |
+| **In-memory storage** | `LinkedHashMap` instead of a database |
+| **Thread safety** | `synchronized` service methods protect the shared map |
+| **Embedded server** | Tomcat runs inside the application, no separate server needed |
+
+### 🪜 8. Steps Followed to Build It
+
+1. ⚙️ Created a **Maven** project and added Spring Web and Validation in `pom.xml`.
+2. 🚀 Added the **main class** with `@SpringBootApplication`.
+3. 🎓 Created the **`Student` model** with five fields, getters, setters and validation annotations.
+4. 🧠 Wrote **`StudentService`** with add, get all, get by ID, update and delete using a map.
+5. 🌐 Wrote **`StudentController`** with the five endpoints and `ResponseEntity`.
+6. 🚨 Added **custom exceptions** and a **`GlobalExceptionHandler`** for clean error responses.
+7. ▶️ Ran the application with Maven on port **8080**.
+8. 🧪 Tested every endpoint in **Postman** and took screenshots.
+9. 📝 Wrote the **report** and this **README**.
+10. 📤 Pushed the project to **GitHub** and submitted the repo link.
+
+---
+
 <div align="center">
 
 ### 👤 Author
@@ -313,5 +417,17 @@ Take one screenshot for each operation, save it in `docs/screenshots/` with the 
 **Your Name** · Student ID: `YOUR_ID`
 
 *Built for the Spring Boot REST API assignment* 🍃
+
+---
+
+### A simple CRUD web service built with **Spring Boot**
+
+*Add, view, update and delete students through REST endpoints.* ✨
+
+![Java](https://img.shields.io/badge/Java-17%2B-lightgrey)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-lightgrey)
+![Maven](https://img.shields.io/badge/Build-Maven-lightgrey)
+![REST](https://img.shields.io/badge/API-REST-lightgrey)
+![Postman](https://img.shields.io/badge/Tested%20with-Postman-lightgrey)
 
 </div>
