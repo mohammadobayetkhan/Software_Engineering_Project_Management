@@ -424,10 +424,5 @@ A complete list of the tools, libraries, annotations, classes and concepts used 
 
 *Add, view, update and delete students through REST endpoints.* ✨
 
-![Java](https://img.shields.io/badge/Java-17%2B-lightgrey)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-lightgrey)
-![Maven](https://img.shields.io/badge/Build-Maven-lightgrey)
-![REST](https://img.shields.io/badge/API-REST-lightgrey)
-![Postman](https://img.shields.io/badge/Tested%20with-Postman-lightgrey)
 
 </div>
